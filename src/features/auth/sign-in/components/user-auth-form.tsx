@@ -110,12 +110,12 @@ export function UserAuthForm({
                 <PasswordInput placeholder='********' {...field} />
               </FormControl>
               <FormMessage />
-              <Link
-                to='/forgot-password'
-                className='absolute inset-e-0 -top-0.5 text-sm font-medium text-muted-foreground hover:opacity-75'
-              >
-                Quên mật khẩu?
-              </Link>
+              {/*<Link*/}
+              {/*  to='/forgot-password'*/}
+              {/*  className='absolute inset-e-0 -top-0.5 text-sm font-medium text-muted-foreground hover:opacity-75'*/}
+              {/*>*/}
+              {/*  Quên mật khẩu?*/}
+              {/*</Link>*/}
             </FormItem>
           )}
         />

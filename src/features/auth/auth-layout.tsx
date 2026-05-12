@@ -10,7 +10,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
       <div className='flex w-full max-w-sm flex-col justify-center space-y-2 px-6 py-8'>
         <div className='mb-4 flex items-center justify-center'>
           <Logo className='me-2' />
-          <h1 className='text-xl font-medium'>Shadcn Admin</h1>
+          <h1 className='text-xl font-medium'>System Admin</h1>
         </div>
         {children}
       </div>
