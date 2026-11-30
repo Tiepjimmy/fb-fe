@@ -81,9 +81,14 @@ export const sidebarData: SidebarData = {
         //   icon: MessagesSquare,
         // },
         {
-          title: 'Cấu hình',
+          title: 'Cấu hình theo cột',
           url: '/setting',
           icon: Users,
+        },
+        {
+          title: 'Cấu hình theo tổng tiền',
+          url: '/config-total',
+          icon: Package,
         },
         // {
         //   title: 'Thẻ RFID',

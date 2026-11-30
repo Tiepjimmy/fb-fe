@@ -94,6 +94,7 @@ export function Setting() {
     {
       title: 'Hành động',
       key: 'actions',
+      align: 'center',
       width: 110,
       render: (_: unknown, record: SettingConfig) => (
         <Space size={4}>

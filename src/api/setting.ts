@@ -1,4 +1,4 @@
-import { apiClient } from '@/lib/api-client'
+// import { apiClient } from '@/lib/api-client'
 
 export interface SettingResponse {
   statusCode: string
@@ -19,8 +19,8 @@ export interface RefreshTokenResponse {
   accessToken: string
 }
 
-export async function getList(): Promise<SettingResponse['data']> {
-  const res = await apiClient.get<SettingResponse>('/fb-override-config')
-  return res.data.data
-}
+// export async function getList(): Promise<SettingResponse['data']> {
+//   const res = await apiClient.get<SettingResponse>('/fb-override-config')
+//   return res.data.data
+// }
 

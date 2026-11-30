@@ -31,6 +31,7 @@ import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authen
 import { Route as AuthenticatedSettingIndexRouteImport } from './routes/_authenticated/setting/index'
 import { Route as AuthenticatedRfidIndexRouteImport } from './routes/_authenticated/rfid/index'
 import { Route as AuthenticatedHelpCenterIndexRouteImport } from './routes/_authenticated/help-center/index'
+import { Route as AuthenticatedConfigTotalIndexRouteImport } from './routes/_authenticated/config-total/index'
 import { Route as AuthenticatedCheckinIndexRouteImport } from './routes/_authenticated/checkin/index'
 import { Route as AuthenticatedChatsIndexRouteImport } from './routes/_authenticated/chats/index'
 import { Route as AuthenticatedAppsIndexRouteImport } from './routes/_authenticated/apps/index'
@@ -154,6 +155,12 @@ const AuthenticatedHelpCenterIndexRoute =
     path: '/help-center/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedConfigTotalIndexRoute =
+  AuthenticatedConfigTotalIndexRouteImport.update({
+    id: '/config-total/',
+    path: '/config-total/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedCheckinIndexRoute =
   AuthenticatedCheckinIndexRouteImport.update({
     id: '/checkin/',
@@ -242,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/apps/': typeof AuthenticatedAppsIndexRoute
   '/chats/': typeof AuthenticatedChatsIndexRoute
   '/checkin/': typeof AuthenticatedCheckinIndexRoute
+  '/config-total/': typeof AuthenticatedConfigTotalIndexRoute
   '/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/rfid/': typeof AuthenticatedRfidIndexRoute
   '/setting/': typeof AuthenticatedSettingIndexRoute
@@ -273,6 +281,7 @@ export interface FileRoutesByTo {
   '/apps': typeof AuthenticatedAppsIndexRoute
   '/chats': typeof AuthenticatedChatsIndexRoute
   '/checkin': typeof AuthenticatedCheckinIndexRoute
+  '/config-total': typeof AuthenticatedConfigTotalIndexRoute
   '/help-center': typeof AuthenticatedHelpCenterIndexRoute
   '/rfid': typeof AuthenticatedRfidIndexRoute
   '/setting': typeof AuthenticatedSettingIndexRoute
@@ -309,6 +318,7 @@ export interface FileRoutesById {
   '/_authenticated/apps/': typeof AuthenticatedAppsIndexRoute
   '/_authenticated/chats/': typeof AuthenticatedChatsIndexRoute
   '/_authenticated/checkin/': typeof AuthenticatedCheckinIndexRoute
+  '/_authenticated/config-total/': typeof AuthenticatedConfigTotalIndexRoute
   '/_authenticated/help-center/': typeof AuthenticatedHelpCenterIndexRoute
   '/_authenticated/rfid/': typeof AuthenticatedRfidIndexRoute
   '/_authenticated/setting/': typeof AuthenticatedSettingIndexRoute
@@ -343,6 +353,7 @@ export interface FileRouteTypes {
     | '/apps/'
     | '/chats/'
     | '/checkin/'
+    | '/config-total/'
     | '/help-center/'
     | '/rfid/'
     | '/setting/'
@@ -374,6 +385,7 @@ export interface FileRouteTypes {
     | '/apps'
     | '/chats'
     | '/checkin'
+    | '/config-total'
     | '/help-center'
     | '/rfid'
     | '/setting'
@@ -409,6 +421,7 @@ export interface FileRouteTypes {
     | '/_authenticated/apps/'
     | '/_authenticated/chats/'
     | '/_authenticated/checkin/'
+    | '/_authenticated/config-total/'
     | '/_authenticated/help-center/'
     | '/_authenticated/rfid/'
     | '/_authenticated/setting/'
@@ -588,6 +601,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHelpCenterIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/config-total/': {
+      id: '/_authenticated/config-total/'
+      path: '/config-total'
+      fullPath: '/config-total/'
+      preLoaderRoute: typeof AuthenticatedConfigTotalIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/checkin/': {
       id: '/_authenticated/checkin/'
       path: '/checkin'
@@ -698,6 +718,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAppsIndexRoute: typeof AuthenticatedAppsIndexRoute
   AuthenticatedChatsIndexRoute: typeof AuthenticatedChatsIndexRoute
   AuthenticatedCheckinIndexRoute: typeof AuthenticatedCheckinIndexRoute
+  AuthenticatedConfigTotalIndexRoute: typeof AuthenticatedConfigTotalIndexRoute
   AuthenticatedHelpCenterIndexRoute: typeof AuthenticatedHelpCenterIndexRoute
   AuthenticatedRfidIndexRoute: typeof AuthenticatedRfidIndexRoute
   AuthenticatedSettingIndexRoute: typeof AuthenticatedSettingIndexRoute
@@ -712,6 +733,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAppsIndexRoute: AuthenticatedAppsIndexRoute,
   AuthenticatedChatsIndexRoute: AuthenticatedChatsIndexRoute,
   AuthenticatedCheckinIndexRoute: AuthenticatedCheckinIndexRoute,
+  AuthenticatedConfigTotalIndexRoute: AuthenticatedConfigTotalIndexRoute,
   AuthenticatedHelpCenterIndexRoute: AuthenticatedHelpCenterIndexRoute,
   AuthenticatedRfidIndexRoute: AuthenticatedRfidIndexRoute,
   AuthenticatedSettingIndexRoute: AuthenticatedSettingIndexRoute,
