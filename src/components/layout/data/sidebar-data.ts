@@ -90,6 +90,11 @@ export const sidebarData: SidebarData = {
           url: '/config-total',
           icon: Package,
         },
+        {
+          title: 'Cấu hình chung',
+          url: '/config-general',
+          icon: Settings,
+        },
         // {
         //   title: 'Thẻ RFID',
         //   url: '/rfid',

@@ -1,14 +1,14 @@
-import {Modal, Form, Input, Button} from 'antd'
-import { useUpdateConfigTotal } from '../queries'
+import {Modal, Form, Input, Button, Segmented} from 'antd'
+import { useUpdateConfigTotal, CURRENCY_OPTIONS, DEFAULT_CURRENCY } from '../queries'
+import type { configTotal } from '../queries'
 import {toast} from "sonner";
 import {useEffect} from "react";
-import {SettingConfig} from "@/features/setting/data/schema.ts";
 
 interface UpdateSettingModalProps {
     open: boolean,
     onCancel: () => void,
     onSuccess: () => void,
-    data?: SettingConfig | null
+    data?: configTotal | null
 }
 
 export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: UpdateSettingModalProps) {
@@ -20,6 +20,7 @@ export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: Updat
                 id: data.id,
                 result: data.result,
                 total: data.total,
+                currency: data.currency ?? DEFAULT_CURRENCY,
             });
         } else {
             form.resetFields();
@@ -27,12 +28,15 @@ export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: Updat
     }, [data, open, form]);
 
     const handleFinish = (values: any) => {
+        if (!data) return;
+
         updateConfigTotal.mutate(
             {
                 id: data.id, // ID để biết sửa dòng nào
                 data: {      // Bọc dữ liệu vào object 'data'
                     result: parseInt(values.result), // Đừng quên rowIndex nếu cần update cả nó
-                    total: parseInt(values.total)
+                    total: parseInt(values.total),
+                    currency: values.currency
                 },
             },
             {
@@ -58,7 +62,7 @@ export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: Updat
         <Modal
             title={
                 <div className="text-center text-xl font-bold text-gray-800 mb-6">
-                    Thêm mới thẻ
+                    Cập nhật cấu hình tổng tiền
                 </div>
             }
             open={open}
@@ -94,6 +98,13 @@ export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: Updat
                     </Form.Item>
                 </div>
 
+                <Form.Item
+                    label={<span className="font-semibold text-gray-700">Đơn vị tiền tệ hiển thị</span>}
+                    name="currency"
+                >
+                    <Segmented options={CURRENCY_OPTIONS} size="large" block/>
+                </Form.Item>
+
                 <div className="flex justify-center gap-4 mt-8">
                     <Button
                         size="large"
@@ -106,7 +117,7 @@ export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: Updat
                         type="primary"
                         htmlType="submit"
                         size="large"
-                        loading={useUpdateConfigTotal.isPending}
+                        loading={updateConfigTotal.isPending}
                         className="w-32 uppercase font-semibold"
                     >
                         Lưu
