@@ -1,6 +1,7 @@
 import { Modal, Form, Input, Button } from 'antd'
 import {useCreateSetting} from '../queries'
 import {toast} from "sonner";
+import { parseMoney, moneyRule } from '@/lib/utils'
 
 interface AddRfidModalProps {
   open: boolean
@@ -17,7 +18,7 @@ export function AddSettingModal({ open, onCancel, onSuccess }: AddRfidModalProps
       {
         rowIndex: parseInt(values.rowIndex),
         clickValue: parseInt(values.clickValue),
-        pricePerClick: parseInt(values.pricePerClick),
+        pricePerClick: parseMoney(values.pricePerClick),
       },
       {
         onSuccess: ( data ) => {
@@ -78,9 +79,9 @@ export function AddSettingModal({ open, onCancel, onSuccess }: AddRfidModalProps
           <Form.Item
               label={<span className="font-semibold text-gray-700">Số tiền trên mỗi click <span className="text-red-500 ml-1">*</span></span>}
               name="pricePerClick"
-              rules={[{ required: true, message: 'Vui lòng nhập số tiền trên mỗi click' }]}
+              rules={[{ required: true, message: 'Vui lòng nhập số tiền trên mỗi click' }, moneyRule]}
           >
-            <Input placeholder="Nhập số tiền trên mỗi click " size="large" />
+            <Input placeholder="VD: 0,5" size="large" />
           </Form.Item>
         </div>
 

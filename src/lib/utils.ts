@@ -73,3 +73,31 @@ export function getDisplayNameInitials(displayName: string): string {
   const last = parts[parts.length - 1]?.[0] ?? ''
   return (first + last).toUpperCase()
 }
+
+/**
+ * Parses a money input that may use a comma or a dot as the decimal
+ * separator ("0,5", "0.5", "1.234,56", "1,234.56"). Returns NaN if invalid.
+ */
+export function parseMoney(input: unknown): number {
+  const raw = String(input ?? '').trim().replace(/\s/g, '')
+  if (!/^\d[\d.,]*$|^[.,]\d+$/.test(raw)) return NaN
+  const lastSep = Math.max(raw.lastIndexOf(','), raw.lastIndexOf('.'))
+  if (lastSep === -1) return Number(raw)
+  const intPart = raw.slice(0, lastSep).replace(/[.,]/g, '')
+  const fracPart = raw.slice(lastSep + 1)
+  return Number(`${intPart || '0'}.${fracPart || '0'}`)
+}
+
+/** Shows a number with a comma as the decimal separator (0.5 -> "0,5"). */
+export function formatMoney(value: unknown): string {
+  if (value === null || value === undefined || value === '') return ''
+  return String(value).replace('.', ',')
+}
+
+/** antd Form rule: value must be a valid money amount (comma or dot decimal). */
+export const moneyRule = {
+  validator: (_: unknown, value: unknown) =>
+    value === undefined || value === '' || !Number.isNaN(parseMoney(value))
+      ? Promise.resolve()
+      : Promise.reject(new Error('Số tiền không hợp lệ (ví dụ: 0,5 hoặc 12,75)')),
+}

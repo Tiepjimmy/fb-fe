@@ -22,6 +22,7 @@ import { UpdateConfigTotalModal } from './components/update-config-total-modal.t
 import { SettingConfig} from './data/schema'
 import {useGetConfigTotals, useDeleteConfigTotal} from './queries'
 import { useDebounce } from '@/hooks/use-debounce'
+import { formatMoney } from '@/lib/utils'
 
 const { Title, Text } = Typography
 
@@ -80,6 +81,7 @@ export function ConfigTotal() {
       key: 'total',
       align: 'center',
       width: 110,
+      render: (val: number) => formatMoney(val),
     },
     {
       title: 'Hành động',

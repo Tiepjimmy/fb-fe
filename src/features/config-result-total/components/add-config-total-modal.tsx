@@ -1,6 +1,7 @@
 import { Modal, Form, Input, Button } from 'antd'
 import { useCreateConfigTotal } from '../queries'
 import { toast } from "sonner";
+import { parseMoney, moneyRule } from '@/lib/utils'
 
 interface AddRfidModalProps {
   open: boolean
@@ -16,7 +17,7 @@ export function AddConfigTotalModal({ open, onCancel, onSuccess }: AddRfidModalP
     createConfigTotal.mutate(
       {
         result: parseInt(values.result),
-        total: parseInt(values.total)
+        total: parseMoney(values.total)
       },
       {
         onSuccess: ( data ) => {
@@ -70,7 +71,7 @@ export function AddConfigTotalModal({ open, onCancel, onSuccess }: AddRfidModalP
           <Form.Item
             label={<span className="font-semibold text-gray-700">Số lượt click <span className="text-red-500 ml-1">*</span></span>}
             name="total"
-            rules={[{ required: true, message: 'Tổng tiền' }]}
+            rules={[{ required: true, message: 'Tổng tiền' }, moneyRule]}
           >
             <Input placeholder="Nhập tổng tiền" size="large" />
           </Form.Item>

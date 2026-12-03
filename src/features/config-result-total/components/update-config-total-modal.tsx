@@ -1,6 +1,7 @@
 import {Modal, Form, Input, Button} from 'antd'
 import { useUpdateConfigTotal } from '../queries'
 import {toast} from "sonner";
+import { parseMoney, formatMoney, moneyRule } from '@/lib/utils'
 import {useEffect} from "react";
 import {SettingConfig} from "@/features/setting/data/schema.ts";
 
@@ -19,7 +20,7 @@ export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: Updat
             form.setFieldsValue({
                 id: data.id,
                 result: data.result,
-                total: data.total,
+                total: formatMoney(data.total),
             });
         } else {
             form.resetFields();
@@ -32,7 +33,7 @@ export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: Updat
                 id: data.id, // ID để biết sửa dòng nào
                 data: {      // Bọc dữ liệu vào object 'data'
                     result: parseInt(values.result), // Đừng quên rowIndex nếu cần update cả nó
-                    total: parseInt(values.total)
+                    total: parseMoney(values.total)
                 },
             },
             {
@@ -88,7 +89,7 @@ export function UpdateConfigTotalModal({open, onCancel, onSuccess, data }: Updat
                         label={<span className="font-semibold text-gray-700">Tổng tiền <span
                             className="text-red-500 ml-1">*</span></span>}
                         name="total"
-                        rules={[{required: true, message: 'Vui lòng nhập tổng tiền'}]}
+                        rules={[{ required: true, message: 'Vui lòng nhập tổng tiền' }, moneyRule]}
                     >
                         <Input placeholder="Nhập tổng tiền" size="large"/>
                     </Form.Item>

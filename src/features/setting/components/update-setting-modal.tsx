@@ -1,6 +1,7 @@
 import {Modal, Form, Input, Button} from 'antd'
 import {useUpdateSetting} from '../queries'
 import {toast} from "sonner";
+import { parseMoney, formatMoney, moneyRule } from '@/lib/utils'
 import {useEffect} from "react";
 import {SettingConfig} from "@/features/setting/data/schema.ts";
 
@@ -20,7 +21,7 @@ export function UpdateSettingModal({open, onCancel, onSuccess, data }: UpdateSet
                 id: data.id,
                 rowIndex: data.rowIndex,
                 clickValue: data.clickValue,
-                pricePerClick: data.pricePerClick,
+                pricePerClick: formatMoney(data.pricePerClick),
             });
         } else {
             form.resetFields();
@@ -34,7 +35,7 @@ export function UpdateSettingModal({open, onCancel, onSuccess, data }: UpdateSet
                 data: {      // Bọc dữ liệu vào object 'data'
                     rowIndex: parseInt(values.rowIndex), // Đừng quên rowIndex nếu cần update cả nó
                     clickValue: parseInt(values.clickValue),
-                    pricePerClick: parseInt(values.pricePerClick),
+                    pricePerClick: parseMoney(values.pricePerClick),
                 },
             },
             {
@@ -99,9 +100,9 @@ export function UpdateSettingModal({open, onCancel, onSuccess, data }: UpdateSet
                         label={<span className="font-semibold text-gray-700">Số tiền trên mỗi click <span
                             className="text-red-500 ml-1">*</span></span>}
                         name="pricePerClick"
-                        rules={[{required: true, message: 'Vui lòng nhập số tiền trên mỗi click'}]}
+                        rules={[{ required: true, message: 'Vui lòng nhập số tiền trên mỗi click' }, moneyRule]}
                     >
-                        <Input placeholder="Nhập số tiền trên mỗi click " size="large"/>
+                        <Input placeholder="VD: 0,5" size="large"/>
                     </Form.Item>
                 </div>
 

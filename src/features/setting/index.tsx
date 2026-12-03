@@ -24,6 +24,7 @@ import { UpdateSettingModal } from './components/update-setting-modal.tsx'
 import { SettingConfig} from './data/schema'
 import {useGetSettings, useDeleteSetting} from './queries'
 import { useDebounce } from '@/hooks/use-debounce'
+import { formatMoney } from '@/lib/utils'
 
 const { Title, Text } = Typography
 
@@ -89,7 +90,7 @@ export function Setting() {
       key: 'pricePerClick',
       align: 'center',
       width: 160,
-      render: (val: string) => <Text strong style={{ fontFamily: 'monospace' }}>{val}</Text>,
+      render: (val: string) => <Text strong style={{ fontFamily: 'monospace' }}>{formatMoney(val)}</Text>,
     },
     {
       title: 'Hành động',
