@@ -8,7 +8,6 @@ import {
   Typography,
   Tooltip,
   Popconfirm,
-  Segmented,
 } from 'antd'
 import type { TableColumnsType } from 'antd'
 import {
@@ -20,16 +19,8 @@ import {
 import { Main } from '@/components/layout/main'
 import { AddConfigTotalModal } from './components/add-config-total-modal.tsx'
 import { UpdateConfigTotalModal } from './components/update-config-total-modal.tsx'
-import {
-  useGetConfigTotals,
-  useDeleteConfigTotal,
-  useUpdateConfigTotal,
-  CURRENCY_OPTIONS,
-  DEFAULT_CURRENCY,
-  formatMoney,
-} from './queries'
-import type { configTotal, CurrencyCode } from './queries'
-import { toast } from 'sonner'
+import { SettingConfig} from './data/schema'
+import {useGetConfigTotals, useDeleteConfigTotal} from './queries'
 import { useDebounce } from '@/hooks/use-debounce'
 
 const { Title, Text } = Typography
@@ -45,7 +36,7 @@ export function ConfigTotal() {
   const [pageSize, setPageSize] = useState(10)
   const [isAddModalOpen, setIsAddModalOpen] = useState(false)
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false)
-  const [editingRecord, setEditingRecord] = useState<configTotal | null>(null);
+  const [editingRecord, setEditingRecord] = useState<SettingConfig | null>(null);
 
   const debouncedUid = useDebounce(searchInput, 500)
 
@@ -60,32 +51,19 @@ export function ConfigTotal() {
   console.log(data)
 
   const deleteCard = useDeleteConfigTotal()
-  const updateConfigTotal = useUpdateConfigTotal()
-
-  // Đổi nhanh đơn vị tiền tệ ngay trên bảng (chỉ gửi currency, giữ nguyên result/total)
-  const handleChangeCurrency = (record: configTotal, currency: CurrencyCode) => {
-    updateConfigTotal.mutate(
-      { id: record.id, data: { currency } },
-      {
-        onSuccess: () =>
-          toast.success(`Đã đổi đơn vị hiển thị sang ${currency === 'USD' ? '$ (USD)' : 'đ (VND)'}`),
-        onError: () => toast.error('Đổi đơn vị tiền tệ thất bại'),
-      }
-    )
-  }
 
   const tableData = data ?? []
   const total = 0
 
 
   // ── Columns ─────────────────────────────────────────────────────────────
-  const columns: TableColumnsType<configTotal> = [
+  const columns: TableColumnsType<SettingConfig> = [
     {
       title: 'STT',
       key: 'stt',
       width: 60,
       align: 'center',
-      render: (_: unknown, __: configTotal, index: number) => (page - 1) * pageSize + index + 1,
+      render: (_: unknown, __: SettingConfig, index: number) => (page - 1) * pageSize + index + 1,
     },
     {
       title: 'Tổng kết quả',
@@ -101,34 +79,14 @@ export function ConfigTotal() {
       dataIndex: 'total',
       key: 'total',
       align: 'center',
-      width: 150,
-      render: (val: number, record: configTotal) => (
-        <Text strong>{formatMoney(val, record.currency ?? DEFAULT_CURRENCY)}</Text>
-      ),
-    },
-    {
-      title: 'Đơn vị tiền tệ',
-      dataIndex: 'currency',
-      key: 'currency',
-      align: 'center',
-      width: 190,
-      render: (val: CurrencyCode | undefined, record: configTotal) => (
-        <Tooltip title='Bấm để đổi đơn vị hiển thị'>
-          <Segmented<CurrencyCode>
-            options={CURRENCY_OPTIONS}
-            value={val ?? DEFAULT_CURRENCY}
-            disabled={updateConfigTotal.isPending}
-            onChange={(currency) => handleChangeCurrency(record, currency)}
-          />
-        </Tooltip>
-      ),
+      width: 110,
     },
     {
       title: 'Hành động',
       key: 'actions',
       align: 'center',
       width: 110,
-      render: (_: unknown, record: configTotal) => (
+      render: (_: unknown, record: SettingConfig) => (
         <Space size={4}>
           <Tooltip title='Chỉnh sửa'>
             <Button
@@ -196,7 +154,7 @@ export function ConfigTotal() {
           style={{ borderRadius: 6, overflow: 'hidden' }}
           styles={{ body: { padding: 0 } }}
         >
-          <Table<configTotal>
+          <Table<SettingConfig>
             dataSource={tableData}
             columns={columns}
             rowKey='id'

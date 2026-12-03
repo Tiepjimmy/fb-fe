@@ -1,5 +1,5 @@
-import { Modal, Form, Input, Button, Segmented } from 'antd'
-import { useCreateConfigTotal, CURRENCY_OPTIONS, DEFAULT_CURRENCY } from '../queries'
+import { Modal, Form, Input, Button } from 'antd'
+import { useCreateConfigTotal } from '../queries'
 import { toast } from "sonner";
 
 interface AddRfidModalProps {
@@ -16,8 +16,7 @@ export function AddConfigTotalModal({ open, onCancel, onSuccess }: AddRfidModalP
     createConfigTotal.mutate(
       {
         result: parseInt(values.result),
-        total: parseInt(values.total),
-        currency: values.currency
+        total: parseInt(values.total)
       },
       {
         onSuccess: ( data ) => {
@@ -58,7 +57,6 @@ export function AddConfigTotalModal({ open, onCancel, onSuccess }: AddRfidModalP
         onFinish={handleFinish}
         className="mt-4"
         requiredMark={false}
-        initialValues={{ currency: DEFAULT_CURRENCY }}
       >
         <div className="grid grid-cols-2 gap-x-6">
           <Form.Item
@@ -78,13 +76,6 @@ export function AddConfigTotalModal({ open, onCancel, onSuccess }: AddRfidModalP
           </Form.Item>
         </div>
 
-        <Form.Item
-          label={<span className="font-semibold text-gray-700">Đơn vị tiền tệ hiển thị</span>}
-          name="currency"
-        >
-          <Segmented options={CURRENCY_OPTIONS} size="large" block />
-        </Form.Item>
-
         <div className="flex justify-center gap-4 mt-8">
           <Button
             size="large"
@@ -97,7 +88,7 @@ export function AddConfigTotalModal({ open, onCancel, onSuccess }: AddRfidModalP
             type="primary"
             htmlType="submit"
             size="large"
-            loading={createConfigTotal.isPending}
+            loading={useCreateConfigTotal.isPending}
             className="w-32 uppercase font-semibold"
           >
             Lưu
